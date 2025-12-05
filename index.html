@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>For You, My Love 💌</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    :root {
+      --bg: #fff5f8;
+      --card: #ffffff;
+      --accent: #ff729f;
+      --accent-soft: rgba(255, 114, 159, 0.15);
+      --text-main: #3b2d3c;
+      --text-soft: #7a6b7b;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        sans-serif;
+      background: radial-gradient(circle at top, #ffe0eb 0, #fff5f8 40%, #ffeef7 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .hearts {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .heart {
+      position: absolute;
+      font-size: 20px;
+      opacity: 0.6;
+      animation: floatUp 10s linear infinite;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(100vh) translateX(0) scale(0.7);
+        opacity: 0;
+      }
+      20% {
+        opacity: 0.8;
+      }
+      100% {
+        transform: translateY(-10vh) translateX(20px) scale(1.1);
+        opacity: 0;
+      }
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 480px;
+      width: 100%;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 24px;
+      padding: 24px 20px 26px;
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.06);
+      border: 1px solid rgba(255, 114, 159, 0.15);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: -40%;
+      background: radial-gradient(circle at top left, var(--accent-soft), transparent 55%);
+      opacity: 0.7;
+      pointer-events: none;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.8);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--accent);
+      font-weight: 600;
+      border: 1px solid rgba(255, 114, 159, 0.25);
+      margin-bottom: 12px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 8px rgba(255, 114, 159, 0.7);
+    }
+
+    .title {
+      font-size: 24px;
+      line-height: 1.2;
+      color: var(--text-main);
+      font-weight: 700;
+      margin-bottom: 6px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .subtitle {
+      font-size: 13px;
+      color: var(--text-soft);
+      margin-bottom: 20px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .highlight-name {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .letter-card {
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 18px;
+      padding: 14px 14px 16px;
+      border: 1px dashed rgba(255, 114, 159, 0.35);
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+
+    .letter-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      font-size: 11px;
+      color: var(--text-soft);
+    }
+
+    .pill {
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .letter-body {
+      font-size: 13px;
+      line-height: 1.6;
+      color: var(--text-main);
+      white-space: pre-line;
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+      transition: max-height 0.6s ease, opacity 0.5s ease;
+    }
+
+    .letter-body.visible {
+      max-height: 400px; /* enough for a long text */
+      opacity: 1;
+    }
+
+    .signature {
+      margin-top: 10px;
+      font-size: 12px;
+      color: var(--text-soft);
+      font-style: italic;
+    }
+
+    .signature span {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .btn-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .btn-main {
+      flex: 1;
+      border: none;
+      outline: none;
+      border-radius: 999px;
+      padding: 11px 16px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      background: linear-gradient(135deg, #ff8aaa, #ff5f97);
+      color: white;
+      box-shadow: 0 12px 24px rgba(255, 111, 145, 0.3);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.12s ease;
+    }
+
+    .btn-main:active {
+      transform: translateY(1px) scale(0.99);
+      box-shadow: 0 8px 18px rgba(255, 111, 145, 0.25);
+      filter: brightness(0.97);
+    }
+
+    .btn-main span {
+      font-size: 14px;
+    }
+
+    .tiny-note {
+      font-size: 10px;
+      color: var(--text-soft);
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    .footer-note {
+      margin-top: 14px;
+      font-size: 11px;
+      color: var(--text-soft);
+      text-align: center;
+    }
+
+    .footer-note strong {
+      color: var(--accent);
+    }
+
+    @media (min-width: 520px) {
+      .card {
+        padding: 26px 26px 28px;
+      }
+      .title {
+        font-size: 26px;
+      }
+      .letter-card {
+        padding: 16px 18px 18px;
+      }
+      .letter-body {
+        font-size: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="hearts" aria-hidden="true"></div>
+
+  <div class="container">
+    <div class="card">
+      <div class="badge">
+        <div class="dot"></div>
+        FOR THE LOVE OF MY LIFE
+      </div>
+
+      <h1 class="title">Hey, <span class="highlight-name">[Purvie]</span> 🌸</h1>
+      <p class="subtitle">
+        I .
+        Scan saved, heart unlocked. ♡
+      </p>
+
+      <div class="letter-card">
+        <div class="letter-header">
+          <span>From: <strong>[princess]</strong></span>
+          <span class="pill">Love Letter</span>
+        </div>
+
+        <div id="letter-body" class="letter-body">
+my world [Purvie],
+
+Somewhere between our random conversations and the countless nights and days we stayed up on calls, watching things together and sharing little moments, I fell in love with you.I know life can get hard sometimes — it isn’t always easy — but no matter how tough the days get, there will always be someone, maybe an idiot, waiting for you, on your side.
+
+You are my favourite notification,
+my favourite voice to hear,
+someone I truly cherish,
+and the story I would keep choosing over and over again,
+
+I’m sorry—I shouldn’t have gone quiet. You’re the only person I talk to this much; I don’t really open up to anyone else, and it hurts because I mostly ignore everything else, yet being ghosted by the person I love this much… it’s sad.
+
+eitherway,
+if you ever doubt it even for a second—
+you are loved.
+More than you know.
+More than these words could ever say.
+I love you so much, my purvie.
+
+forever yours,
+[vansh] 🤍
+        </div>
+
+        <div class="signature">
+          typed by an idiot <span>[vansh]</span>
+        </div>
+
+        <div class="btn-row">
+          <button id="reveal-btn" class="btn-main">
+            <span>💗</span> Tap to open my heart
+          </button>
+          <div class="tiny-note">Made just for you.</div>
+        </div>
+      </div>
+
+      <p class="footer-note">
+        If you’re reading this, it means <strong>I really, really love you purvie</strong> hehe. 
+      </p>
+    </div>
+  </div>
+
+  <script>
+    // Floating hearts
+    const heartsContainer = document.querySelector(".hearts");
+    const emojis = ["💗", "💖",, "🩷"];
+
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      heart.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.animationDuration = 8 + Math.random() * 6 + "s";
+      heart.style.fontSize = 16 + Math.random() * 14 + "px";
+      heartsContainer.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 14000);
+    }
+
+    setInterval(createHeart, 900);
+
+    // Reveal letter
+    const revealBtn = document.getElementById("reveal-btn");
+    const letterBody = document.getElementById("letter-body");
+    let opened = false;
+
+    revealBtn.addEventListener("click", () => {
+      opened = !opened;
+      if (opened) {
+        letterBody.classList.add("visible");
+        revealBtn.innerHTML = "<span>🫶</span> Keep this open in your heart";
+      } else {
+        letterBody.classList.remove("visible");
+        revealBtn.innerHTML = "<span>💗</span> Tap to open my heart";
+      }
+    });
+  </script>
+</body>
+</html>
